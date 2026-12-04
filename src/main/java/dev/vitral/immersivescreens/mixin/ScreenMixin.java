@@ -16,7 +16,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 abstract class ScreenMixin {
    @Inject(method = "renderBackground", at = @At("RETURN"))
    private void immersive$endBackground(GuiGraphics g, int mouseX, int mouseY, float a, CallbackInfo ci) {
-      Screen self = (Screen)this;
+      Screen self = (Screen)(Object)this;
       if (!(self instanceof PanelScreen)) {
          ScreenFx.endBackground(self, G.of(g));
       }
@@ -24,7 +24,7 @@ abstract class ScreenMixin {
 
    @Inject(method = "renderTransparentBackground", at = @At("HEAD"), cancellable = true)
    private void immersive$veil(GuiGraphics g, CallbackInfo ci) {
-      Screen self = (Screen)this;
+      Screen self = (Screen)(Object)this;
       if (self instanceof PanelScreen && (ScreenFx.themed(self) || !Settings.darkenBackground())) {
          ci.cancel();
       }
@@ -32,7 +32,7 @@ abstract class ScreenMixin {
 
    @Inject(method = "renderWithTooltip", at = @At("HEAD"))
    private void immersive$beginFrame(GuiGraphics g, int mouseX, int mouseY, float a, CallbackInfo ci) {
-      ScreenFx.beginFrame((Screen)this);
+      ScreenFx.beginFrame((Screen)(Object)this);
    }
 
    @Inject(method = "renderWithTooltip", at = @At("RETURN"))
@@ -40,7 +40,7 @@ abstract class ScreenMixin {
       ScreenFx.endFrame();
       g.pose().pushPose();
       g.pose().translate(0.0F, 0.0F, 300.0F);
-      ScreenFx.overlay((Screen)this, G.of(g));
+      ScreenFx.overlay((Screen)(Object)this, G.of(g));
       g.pose().popPose();
    }
 
@@ -50,7 +50,7 @@ abstract class ScreenMixin {
       at = @At(value = "INVOKE", remap = false, target = "Lnet/neoforged/bus/api/IEventBus;post(Lnet/neoforged/bus/api/Event;)Lnet/neoforged/bus/api/Event;")
    )
    private void immersive$othersIn(GuiGraphics g, int mouseX, int mouseY, float a, CallbackInfo ci) {
-      ScreenFx.othersBegin((Screen)this, g);
+      ScreenFx.othersBegin((Screen)(Object)this, g);
    }
 
    @Inject(

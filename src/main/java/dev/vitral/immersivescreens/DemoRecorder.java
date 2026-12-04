@@ -146,7 +146,7 @@ public final class DemoRecorder {
       }));
       STEPS.add(waitTicks(230));
 
-      for (Theme t : !modpackPlan(m) && !fitPlan(m) && !perfPlan(m) ? themes : List.of()) {
+      for (Theme t : !modpackPlan(m) && !fitPlan(m) && !perfPlan(m) ? themes : List.<Theme>of()) {
          STEPS.add(once(mc -> {
             if (Settings.theme() != t) {
                Settings.setTheme(t);

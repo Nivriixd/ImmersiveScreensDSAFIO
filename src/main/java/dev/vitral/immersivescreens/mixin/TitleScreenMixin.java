@@ -17,7 +17,7 @@ abstract class TitleScreenMixin {
       at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/screens/Screen;render(Lnet/minecraft/client/gui/GuiGraphics;IIF)V")
    )
    private void immersive$sky(GuiGraphics g, int mouseX, int mouseY, float a, CallbackInfo ci) {
-      Screen self = (Screen)this;
+      Screen self = (Screen)(Object)this;
       TitleFx.sky(G.of(g), self.width, self.height);
    }
 }

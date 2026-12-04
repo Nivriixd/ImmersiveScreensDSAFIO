@@ -81,17 +81,17 @@ abstract class AbstractContainerScreenMixin implements PanelScreen {
    private void immersive$begin(GuiGraphics g, int mouseX, int mouseY, float a, CallbackInfo ci) {
       this.immersive$mouseX = mouseX;
       this.immersive$mouseY = mouseY;
-      ScreenFx.beforeBackground((Screen)this, G.of(g));
+      ScreenFx.beforeBackground((Screen)(Object)this, G.of(g));
    }
 
    @Inject(method = "renderBackground", at = @At("RETURN"))
    private void immersive$endBackground(GuiGraphics g, int mouseX, int mouseY, float a, CallbackInfo ci) {
-      ScreenFx.endBackground((Screen)this, G.of(g));
+      ScreenFx.endBackground((Screen)(Object)this, G.of(g));
    }
 
    @Inject(method = "render", at = @At("RETURN"))
    private void immersive$end(GuiGraphics g, int mouseX, int mouseY, float a, CallbackInfo ci) {
-      ScreenFx.closePanel((Screen)this, G.of(g));
+      ScreenFx.closePanel((Screen)(Object)this, G.of(g));
    }
 
    @Inject(method = "renderTooltip", at = @At("HEAD"), cancellable = true)
@@ -136,7 +136,7 @@ abstract class AbstractContainerScreenMixin implements PanelScreen {
       at = @At(value = "INVOKE", remap = false, target = "Lnet/neoforged/bus/api/IEventBus;post(Lnet/neoforged/bus/api/Event;)Lnet/neoforged/bus/api/Event;")
    )
    private void immersive$othersIn(GuiGraphics g, int mouseX, int mouseY, float a, CallbackInfo ci) {
-      ScreenFx.othersBegin((Screen)this, g);
+      ScreenFx.othersBegin((Screen)(Object)this, g);
    }
 
    @Inject(

@@ -17,7 +17,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 abstract class AbstractFurnaceScreenMixin {
    @Inject(method = "renderBg", at = @At("TAIL"))
    private void immersive$fire(GuiGraphics g, float a, int mouseX, int mouseY, CallbackInfo ci) {
-      Screen self = (Screen)this;
+      Screen self = (Screen)(Object)this;
       if (self instanceof PanelScreen p) {
          AbstractFurnaceMenu menu = (AbstractFurnaceMenu)((AbstractContainerScreen)self).getMenu();
          ScreenFx.fire(self, G.of(g), p.immersive$left() + 56, p.immersive$top() + 36, menu.getLitProgress(), menu.isLit());

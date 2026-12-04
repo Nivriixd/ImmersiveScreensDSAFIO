@@ -14,15 +14,15 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 abstract class AbstractWidgetMixin {
    @Inject(method = "render", at = @At("HEAD"))
    private void immersive$before(GuiGraphics g, int mouseX, int mouseY, float a, CallbackInfo ci) {
-      if (this instanceof AbstractButton) {
-         ButtonFx.before((AbstractWidget)this, G.of(g));
+      if ((Object)this instanceof AbstractButton) {
+         ButtonFx.before((AbstractWidget)(Object)this, G.of(g));
       }
    }
 
    @Inject(method = "render", at = @At("RETURN"))
    private void immersive$after(GuiGraphics g, int mouseX, int mouseY, float a, CallbackInfo ci) {
-      if (this instanceof AbstractButton) {
-         ButtonFx.after((AbstractWidget)this, G.of(g));
+      if ((Object)this instanceof AbstractButton) {
+         ButtonFx.after((AbstractWidget)(Object)this, G.of(g));
       }
    }
 }
