@@ -9,6 +9,7 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.loading.FMLPaths;
+import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.RegisterClientCommandsEvent;
 import net.minecraft.client.gui.screens.TitleScreen;
 import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
@@ -24,11 +25,11 @@ public final class ImmersiveScreensNeoForge {
       Platform.prepareDemo();
       Settings.install(FMLPaths.CONFIGDIR.get());
       NeoForge.EVENT_BUS.addListener(this::onScreenOpening);
-      NeoForge.EVENT_BUS.addListener(event -> MenuMusic.tick(Minecraft.getInstance()));
+      NeoForge.EVENT_BUS.addListener((ClientTickEvent.Post event) -> MenuMusic.tick(Minecraft.getInstance()));
       NeoForge.EVENT_BUS.addListener(this::onTooltipColour);
       NeoForge.EVENT_BUS.addListener(this::onRenderLevel);
       if (DemoRecorder.enabled()) {
-         NeoForge.EVENT_BUS.addListener(event -> DemoRecorder.tick(Minecraft.getInstance()));
+         NeoForge.EVENT_BUS.addListener((ClientTickEvent.Post event) -> DemoRecorder.tick(Minecraft.getInstance()));
       }
    }
 
